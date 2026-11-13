@@ -13,6 +13,14 @@ const nextConfig: NextConfig = {
     // Fotolar 90 sifatda (renderlar tiniq ko'rinsin), qolganlari standart 75
     qualities: [75, 90],
   },
+  // Eski Tilda manzillari (domen ko'chgach qidiruvdagi va reklamadagi havolalar ishlasin)
+  async redirects() {
+    return [
+      { source: "/page155510293.html", destination: "/", permanent: true },
+      { source: "/page218464303.html", destination: "/ru", permanent: true },
+      { source: "/index.html", destination: "/", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

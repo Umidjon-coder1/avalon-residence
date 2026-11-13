@@ -11,7 +11,7 @@
 - [~] T3.7 Accessibility: klaviatura, fokus, kontrast, alt matnlar (97, oltin fon kontrasti dizayn qarori)
 - [x] T3.8 Playwright: forma, til, navigatsiya, turli brauzerlar
 - [x] T3.9 Haqiqiy test lid: oxirigacha yetib borganini tasdiqlash
-- [x] T3.10 Domen: DNS tasdig'i, ko'chirish, kuzatish, Tilda 2 hafta zaxirada
+- [~] T3.10 Domen: DNS tasdig'i, ko'chirish, kuzatish, Tilda 2 hafta zaxirada (Vercel tomoni tayyor, ahost DNS muallifda)
 
 **Tayyor:** maqsadli Lighthouse natijalari bajarilgan, lid yetib borgan, domen tasdiq bilan ko'chirilgan.
 
@@ -48,9 +48,28 @@
 - 2026-11-05 (bulut, 12): CI (Chromium, Firefox, WebKit E2E) o'tdi, PR #2 merge qilindi (`46df0a1`). Production `avalon-residence.vercel.app`
   READY, robots/sitemap tekshirildi. Muallif qarori: Google Ads (T3.5) va domen (T3.10) **keyinga qoldiriladi**, avval upgrade (S4/S5).
 
+- 2026-11-13 (T3.10, domen ko'chirish boshlandi, muallif tasdig'i bilan):
+  - Hozirgi DNS (ahost, NS `rdns1-3.ahost.uz`, TTL 4 soat): `@` A `194.48.203.59` (Tilda), `www` va `mail` CNAME `@` ga,
+    MX `0 avalonresidence.uz` (Tilda'ning `redir-mx.tildacdn.com` serveriga tushadi, IMAP yo'q, ya'ni ishlaydigan pochta qutisi ko'rinmaydi),
+    TXT SPF `v=spf1 +a +mx +ip4:185.196.212.52 ~all`, `_dmarc` `v=DMARC1; p=none;`.
+  - Vercel: `avalonresidence.uz` (asosiy) va `www.avalonresidence.uz` (308 redirect asosiyga) loyihaga qo'shildi, ikkalasi `verified`.
+    Kerakli DNS: `@` A `216.150.1.1` va `216.150.16.1`, `www` CNAME `e637eb7ef63ce174.vercel-dns-016.com.`.
+  - Kod: `site.url` allaqachon `https://avalonresidence.uz` (canonical, sitemap, robots, OG, JSON-LD shundan olinadi), `NEXT_PUBLIC_SITE_URL` yo'q, kerak emas.
+    Google Ads tegi `AW-18385826052` (Tilda'dagi bilan bir xil) faqat shu domenda yonadi.
+  - Eski Tilda manzillari: `/` va `/ru` yangi saytda bor. `/page155510293.html` -> `/`, `/page218464303.html` -> `/ru`, `/index.html` -> `/`
+    redirect `next.config.ts` ga qo'shildi (DNS almashishidan oldin production'ga chiqishi kerak).
+
 ## Handoff
 
 S3 ning kod va infra qismi yopildi. Kechiktirilgan: T3.5 (Ads label), T3.6 (production PageSpeed, domen ko'chgach), T3.10 (domen).
 Keyingi ish: `sprints/SPRINT-4-premium-animatsiya.md`. Branch `main` dan qayta boshlangan.
+
+**T3.10 domen (2026-11-13):** Vercel tomoni tayyor. Qolgani:
+1. Redirect commit'ini `main` ga chiqarish (muallif tasdig'i bilan).
+2. Muallif ahost panelida: `@` A `194.48.203.59` ni `216.150.1.1` ga almashtiradi, `216.150.16.1` qo'shadi,
+   `www` CNAME ni `e637eb7ef63ce174.vercel-dns-016.com.` ga o'zgartiradi. MX, TXT, `_dmarc`, `mail` ga tegilmaydi.
+3. Tarqalishini kutish (4 soatgacha), keyin tekshirish: SSL, `www` -> asosiy 308, eski `page*.html` redirectlar, test lid Sheets'ga,
+   Yandex xarita, Ads tegi (`gtag/js?id=AW-18385826052` yuklanadi), PageSpeed (T3.6, SEO).
+4. Muallif qarori: Tilda'dagi domen ulanishini o'chirish va obunani to'xtatish (reja bo'yicha 2 hafta zaxirada).
 Eslatma: Vercel Standard Protection `*.vercel.app` manzillarini ham yopadi, ular faqat Vercel'ga kirgan foydalanuvchiga ochiq.
 

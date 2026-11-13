@@ -28,6 +28,8 @@ Domen S3 dan keyin, premium qatlamni kutmasdan ko'chiriladi. Tilda sayti rollbac
 qoladi. Keyingi sprintlar preview orqali tekshirilib kichik relizlarda chiqadi.
 **Sabab:** saytda reklama tegi bor, tezlik va lid ishonchliligi birinchi navbatda. Har bir o'zgarish alohida qaytariladi.
 
+**Yangilanish (2026-11-13):** asosiy domen `avalonresidence.uz`, `www` unga 308 redirect. Sabab: Tilda sitemap va `site.url` shu manzilda, canonical o'zgarmaydi.
+
 ## D5. Repo ochiq, shrift fayllari litsenziya aniqlanguncha unga kirmaydi
 
 PPRightGothic va RetniSans litsenziyasi tekshirilmagan. Ochiq repoga qo'yish fayllarni tarqatish hisoblanishi mumkin.
